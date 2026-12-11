@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235148-3691-ShevelevGeneralizedOverRamanujanPrimeDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real $v>1$, let $\\pi_{R'_v}(x)$ count the $v$-over-Ramanujan primes at most $x$. Shevelev conjectures that\n$$\\lim_{x\\to\\infty}\\frac{\\pi_{R'_v}(x)}{\\pi(x)}=1-e^{-(v-1)}.$$",
+          "title": "Density of generalized over-Ramanujan primes",
+          "value": "The conjecture predicts how the limiting proportion of primes that have a larger prime in the same interval between scaled consecutive primes depends on the real scale."
+        },
+        "zh": {
+          "statement": "对每个实数 $v>1$，令 $\\pi_{R'_v}(x)$ 表示不超过 $x$ 的 $v$-超拉马努金素数个数。舍韦列夫猜想\n$$\\lim_{x\\to\\infty}\\frac{\\pi_{R'_v}(x)}{\\pi(x)}=1-e^{-(v-1)}.$$",
+          "title": "广义超拉马努金素数的密度",
+          "value": "猜想预测，当相邻素数按给定实数尺度放大后，所在区间内还有更大素数的素数，其极限占比如何随尺度变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Shevelev"
+        ],
+        "locator": "Section 10, Conjecture 38, equation 42, page 14",
+        "path": "README.md",
+        "prior_credit": "Vladimir Shevelev posed the conjecture in the cited journal article.",
+        "revision": "ebf9c1525a38c89ade97f2c65afbd13e28791915",
+        "sha256": "c0f7c839ae7e5e789fc60340acd11fbd7905e7c52772300b39a15c98c04789ca"
+      },
+      "state": "preparing",
+      "target_digest": "0a61698dec63bb93a44ab5f6e77900ebb8dffbf071a2dd68a7bcc9455a375ab6"
+    }
+  }
 }
