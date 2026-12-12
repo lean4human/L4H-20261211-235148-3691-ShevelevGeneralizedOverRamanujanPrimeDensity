@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint one is excluded, and the target imposes no finite upper bound on the real scale.",
+      "clause": "real-scale",
+      "conclusion": "Every admissible scale has its own required limiting density and its own convergence thresholds.",
+      "definitions": "The paper uses v as the real factor that scales the endpoints of neighboring-prime intervals.",
+      "dependencies": "Only the ordered real-number structure is needed for the domain and the strict scale inequality.",
+      "hypotheses": "The strict Lean inequality is the paper’s hypothesis that the real parameter exceeds one.",
+      "nonvacuity": "The scale two is admissible and recovers an independently stated prediction in the same paper.",
+      "quantifiers": "The outer quantifier fixes any real scale v before the error tolerance or threshold is selected.",
+      "scope_and_credit": "Section Ten sets the real scale domain before Vladimir Shevelev states Conjecture Thirty Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime equal to the real argument is counted, and at the left boundary two the ordinary count is positive.",
+      "clause": "ordinary-prime-count",
+      "conclusion": "The real coercion puts the inclusive ordinary prime count in the denominator of the real ratio.",
+      "definitions": "Natural prime counting is inclusive. A natural prime is at most x exactly when it is at most its natural floor on this tail.",
+      "dependencies": "The definitions of natural floor and inclusive natural prime counting justify the denominator for real cutoffs.",
+      "hypotheses": "The threshold is at least two, so every x under consideration is nonnegative and in the inclusive count domain.",
+      "nonvacuity": "The prime two occurs at every permitted argument and ensures the normalized count has a positive denominator.",
+      "quantifiers": "The denominator is evaluated at every real x in the eventual tail selected for a given tolerance.",
+      "scope_and_credit": "This is the ordinary prime count used to normalize Shevelev’s counting function in Equation Forty Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at twice the scale or at the numerator cutoff is excluded. In particular, p divided by the scale cannot equal a prime.",
+      "clause": "prime-ratio-and-cutoff",
+      "conclusion": "Together the two tests encode the strict maximum cutoff. When no prime quotient represents the scale, positivity of p takes care of the zero branch.",
+      "definitions": "A prime quotient greater than one is a reduced fraction because its prime numerator and denominator are distinct. Its numerator therefore uniquely determines the cutoff when the representation exists.",
+      "dependencies": "This correspondence uses primality, uniqueness of reduced rational representations, and positivity of a natural prime cast to the reals.",
+      "hypotheses": "Lean requires p to exceed twice the scale. For every matching prime quotient the implication also requires p to exceed the numerator.",
+      "nonvacuity": "For a fixed scale the threshold is finite, and primes above any finite threshold exist. Membership still requires the independent interval witness.",
+      "quantifiers": "Every natural candidate p must be prime. Each pair of natural primes r and q is tested for representing the fixed scale.",
+      "scope_and_credit": "Shevelev gives the cutoff in Equation Thirty One and Definition Thirty Three and explains its boundary in Remark Twenty Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inequalities around the scaled-down candidate are strict, and intermediate natural numbers may be composite.",
+      "clause": "consecutive-prime-bracket",
+      "conclusion": "The unique upper neighboring prime supplies the right endpoint after rescaling. The no-intermediate-prime condition ensures that the chosen endpoint is the immediate neighbor.",
+      "definitions": "The witness conditions describe precisely the consecutive primes immediately below and above p divided by the scale.",
+      "dependencies": "Only the order and discreteness of the natural primes, their real casts and existence of arbitrarily large primes are needed.",
+      "hypotheses": "The cutoff puts the scaled-down candidate strictly above two and excludes coincidence with any prime.",
+      "nonvacuity": "A lower neighbor exists because two lies below the scaled-down value. Infinitude of primes gives an upper neighbor, and choosing the nearest neighbors gives a unique bracket.",
+      "quantifiers": "The neighboring primes are existential witnesses for each eligible candidate and exclude every intermediate natural prime.",
+      "scope_and_credit": "The neighboring primes are the consecutive prime indices in Shevelev’s Definition Thirty Three and Remark Twenty Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness equal to p or to the scaled upper endpoint is excluded by the two strict inequalities.",
+      "clause": "open-interval-witness",
+      "conclusion": "Lean accepts the candidate precisely when a prime lies strictly above p and strictly below the scaled upper endpoint.",
+      "definitions": "The scaled upper endpoint is the real product of the scale and the upper neighboring prime. The witness is counted as a natural prime.",
+      "dependencies": "The test uses multiplication in the reals, compatibility of natural and real order, and the same natural primality predicate as the candidate.",
+      "hypotheses": "The candidate already satisfies primality, the two strict cutoffs and the strict consecutive-prime bracket.",
+      "nonvacuity": "The scale is positive, so the upper bracket inequality gives a genuine interval with upper endpoint above p. Finding a prime there is a substantive extra condition.",
+      "quantifiers": "For each candidate and its consecutive-prime bracket there must exist a natural prime s in the specified interval.",
+      "scope_and_credit": "The strict prime witness is the defining property of the over-Ramanujan primes in Shevelev’s Definition Thirty Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A qualifying prime equal to x is included. Zero and one are excluded by primality even though they are in the range.",
+      "clause": "over-ramanujan-count",
+      "conclusion": "The resulting cardinality counts each over-Ramanujan prime at most x once, regardless of how the predicate is witnessed.",
+      "definitions": "The range through the natural floor of x, inclusive, is filtered by the over-Ramanujan predicate and its cardinality is taken.",
+      "dependencies": "Finite range, filtering, classical decidability for the predicate and natural floor give the count without additional number-theoretic assumptions.",
+      "hypotheses": "The count uses precisely the eligible primes with an open-interval witness. The argument is at least two on the relevant tail.",
+      "nonvacuity": "The enumeration is finite for every argument, and its cardinality is at most the total prime count at that argument.",
+      "quantifiers": "For each fixed scale the numerator is formed anew at each real counting argument on the required tail.",
+      "scope_and_credit": "Proposition Thirty Seven names this precise counting function, and Shevelev uses it again in Conjecture Thirty Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing to thresholds at least two preserves the limit. The tolerance inequality is strict, and the endpoint at the threshold is included in the real tail.",
+      "clause": "relative-density-limit",
+      "conclusion": "The ratio tends to one minus the exponential of the negated scale excess above one. This is equivalent to the paper’s asymptotic equivalence after dividing by the positive coefficient.",
+      "definitions": "The real ratio has the over-Ramanujan count in the numerator and the ordinary prime count in the denominator. Absolute difference encodes convergence.",
+      "dependencies": "The conversion uses only the definition of a real limit at infinity, eventual positivity of the prime count and positivity of the fixed exponential coefficient.",
+      "hypotheses": "The scale exceeds one and makes the predicted coefficient positive. The threshold is at least two so the ordinary prime count is positive.",
+      "nonvacuity": "Positive errors can be arbitrarily small, and every real threshold admits arbitrarily large arguments. The denominator is defined and positive throughout that tail.",
+      "quantifiers": "For each fixed admissible scale and each positive real error, choose a real threshold and check every real argument at or above it.",
+      "scope_and_credit": "The obligation is Shevelev’s Conjecture Thirty Eight and Equation Forty Two. Proposition Thirty Seven supplies a lower limit bound, while Conjecture Forty asks for unbounded separation at a common index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e566997cdeeb1956e9b2f147b9e06a214eceeac1f38ff0eecd9824ecc4d127f5",
+  "repository": "lean4human/L4H-20261211-235148-3691-ShevelevGeneralizedOverRamanujanPrimeDensity",
+  "reviewer_operation": "site-review-hMfbh0UpmUDdno0uU0YOLPDrv7x2nzWQw3lTpJyR3xQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchors cover the real scale, ordinary prime count, both parts of the candidate cutoff, the consecutive-prime bracket, the open witness interval, the over-Ramanujan count and the full density limit. These are exactly the objects and conditions in Section Ten, Equation Thirty One, Definition Thirty Three, the counting convention in Proposition Thirty Seven and Conjecture Thirty Eight with Equation Forty Two. Replacing asymptotic equivalence by the normalized limit uses the strictly positive predicted coefficient for each admissible scale and the ordinary prime count that is positive on the chosen tail. The scale stays fixed throughout the epsilon and threshold quantifiers.",
+  "source_digest": "c0f7c839ae7e5e789fc60340acd11fbd7905e7c52772300b39a15c98c04789ca",
+  "target_id": "proposition"
+}
