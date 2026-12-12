@@ -24,6 +24,30 @@
           "value": "猜想预测，当相邻素数按给定实数尺度放大后，所在区间内还有更大素数的素数，其极限占比如何随尺度变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The scale is strictly greater than one. Equality at either cutoff excludes a candidate. The neighboring-prime tests and the witness interval have open endpoints. The argument threshold of at least two ensures the denominator counts the prime two.",
+        "correspondence": {
+          "conclusion": "For each fixed scale and positive tolerance, there is a real threshold at least two beyond which the ratio differs from the predicted exponential expression by less than the tolerance at every real argument.",
+          "correspondence": "Natural floor preserves the set of prime indices at most a real argument on the tail. There the total prime count is positive, and the exponential coefficient is positive by the scale hypothesis. The normalized limit and the paper’s asymptotic equivalence express the same claim.",
+          "definitions": "Equation Thirty One supplies the numerator cutoff for ratios of primes. Definition Thirty Three requires an eligible prime to have a larger prime below the scaled upper endpoint of the gap containing its scaled-down value. Proposition Thirty Seven defines the counting function used in the conjecture.",
+          "hypotheses": "Fix an arbitrary real scale greater than one. For each natural prime the two cutoff tests and the strict neighboring-prime inequalities exactly determine eligibility. The interval witness must itself be prime and strictly within the stated endpoints.",
+          "reviewer": "site-review-hMfbh0UpmUDdno0uU0YOLPDrv7x2nzWQw3lTpJyR3xQ",
+          "scope": "The target covers Shevelev’s full original density conjecture. The separately numbered prediction at scale two is a specialization. The same-index separation conjecture and the auxiliary lower bound have their own conclusions.",
+          "source_statement": "Shevelev’s Conjecture Thirty Eight on printed page fourteen states the asymptotic equivalence of the over-Ramanujan counting function and the total prime count multiplied by the predicted density. The scale ranges over all real numbers greater than one in Section Ten."
+        },
+        "dependencies": "The correspondence uses the definitions of primality, natural floor, finite-set cardinality, inclusive prime counting, real absolute value and the real exponential from Mathlib. Infinitude of primes supplies the upper bracket. The target assumes the scale inequality only.",
+        "domains": "The scale, counting argument, tolerance and threshold are real numbers. All prime candidates, prime-ratio witnesses, neighboring primes and counting values are natural numbers. Counts are coerced to real numbers for division.",
+        "evidence": {
+          "audit_sha256": "ba327d3e3b934e493922257dff4ce523fcdf106b3fcd669ad8f1b62097a86b0c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e566997cdeeb1956e9b2f147b9e06a214eceeac1f38ff0eecd9824ecc4d127f5"
+        },
+        "nonvacuity": "The allowed scale domain contains two, and every real tail has arguments in it. An admissible prime has its scaled-down value strictly above two and distinct from every prime, so it has a unique consecutive-prime bracket. The denominator stays positive on the entire tail.",
+        "preparer": "site-publication-ebf9c1525a38c89ade97f2c65afbd13e28791915",
+        "reviewer": "site-review-hMfbh0UpmUDdno0uU0YOLPDrv7x2nzWQw3lTpJyR3xQ",
+        "source_sha256": "c0f7c839ae7e5e789fc60340acd11fbd7905e7c52772300b39a15c98c04789ca",
+        "target_digest": "0a61698dec63bb93a44ab5f6e77900ebb8dffbf071a2dd68a7bcc9455a375ab6"
+      },
       "source": {
         "authors": [
           "Vladimir Shevelev"
@@ -34,7 +58,7 @@
         "revision": "ebf9c1525a38c89ade97f2c65afbd13e28791915",
         "sha256": "c0f7c839ae7e5e789fc60340acd11fbd7905e7c52772300b39a15c98c04789ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a61698dec63bb93a44ab5f6e77900ebb8dffbf071a2dd68a7bcc9455a375ab6"
     }
   }
