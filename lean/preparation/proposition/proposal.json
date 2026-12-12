@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real $v>1$, let $\\pi_{R'_v}(x)$ count the $v$-over-Ramanujan primes at most $x$. Shevelev conjectures that",
+      "id": "real-scale",
+      "lean_fragment": "∀ v : ℝ, 1 < v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\pi(x)$ be the number of primes at most the real number $x$.",
+      "id": "ordinary-prime-count",
+      "lean_fragment": "(Nat.primeCounting ⌊x⌋₊ : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $v=r/q$ for primes $r$ and $q$, put $\\kappa(v)=r$. Otherwise put $\\kappa(v)=0$.\n\nA prime $p$ is $v$-over-Ramanujan if $p>\\max\\{2v,\\kappa(v)\\}$",
+      "id": "prime-ratio-and-cutoff",
+      "lean_fragment": "p.Prime ∧\n      2 * v < (p : ℝ) ∧\n      (∀ r q : ℕ, r.Prime → q.Prime → v = (r : ℝ) / (q : ℝ) → (r : ℝ) < (p : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A prime $p$ is $v$-over-Ramanujan if $p>\\max\\{2v,\\kappa(v)\\}$ and the open interval $(p,vb)$ contains a prime, where $a$ and $b$ are the consecutive primes with $a<p/v<b$.",
+      "id": "consecutive-prime-bracket",
+      "lean_fragment": "∃ a b : ℕ,\n        a.Prime ∧ b.Prime ∧\n        (a : ℝ) < (p : ℝ) / v ∧ (p : ℝ) / v < (b : ℝ) ∧\n        (∀ t : ℕ, a < t → t < b → ¬t.Prime) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A prime $p$ is $v$-over-Ramanujan if $p>\\max\\{2v,\\kappa(v)\\}$ and the open interval $(p,vb)$ contains a prime, where $a$ and $b$ are the consecutive primes with $a<p/v<b$.",
+      "id": "open-interval-witness",
+      "lean_fragment": "∃ s : ℕ, s.Prime ∧ p < s ∧ (s : ℝ) < v * (b : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $v>1$, let $\\pi_{R'_v}(x)$ count the $v$-over-Ramanujan primes at most $x$. Shevelev conjectures that",
+      "id": "over-ramanujan-count",
+      "lean_fragment": "let overCount (x : ℝ) : ℕ := by\n      classical\n      exact ((Finset.range (⌊x⌋₊ + 1)).filter isOverRamanujan).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{x\\to\\infty}\\frac{\\pi_{R'_v}(x)}{\\pi(x)}=1-e^{-(v-1)}.$$",
+      "id": "relative-density-limit",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n      ∃ X : ℝ, 2 ≤ X ∧ ∀ x : ℝ, X ≤ x →\n        |(overCount x : ℝ) / (Nat.primeCounting ⌊x⌋₊ : ℝ) -\n          (1 - Real.exp (-(v - 1)))| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ebf9c1525a38c89ade97f2c65afbd13e28791915",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture predicts a relative density at every real scale greater than one. The predicted proportion is one minus the exponential of the negative of the amount by which the scale exceeds one. This extends the paper’s earlier prediction at scale two.",
+      "credit": "Vladimir Shevelev posed this conjecture in Section Ten of his 2012 Journal of Integer Sequences article. Conjecture Thirty Eight and Equation Forty Two appear on printed page fourteen. Definition Thirty Three and Equation Thirty One specify the primes being counted.",
+      "motivation": "Changing the scale of the gaps between consecutive primes changes which primes have a larger prime in the same scaled gap. Shevelev asks how the long run proportion of those primes varies with the scale.",
+      "statement": "For every real $v>1$, let $\\pi_{R'_v}(x)$ count the $v$-over-Ramanujan primes at most $x$. Shevelev conjectures that\n$$\\lim_{x\\to\\infty}\\frac{\\pi_{R'_v}(x)}{\\pi(x)}=1-e^{-(v-1)}.$$",
+      "title": "Density of generalized over-Ramanujan primes"
+    },
+    "zh": {
+      "contribution": "猜想断言每个大于一的实数尺度都存在相对密度，密度等于一减去以自然常数为底、以该尺度超过一的差值的相反数为指数的幂。这推广了文中尺度为二的预测。",
+      "credit": "弗拉基米尔·舍韦列夫在二〇一二年发表于《整数数列杂志》的论文第十节提出这一猜想。猜想三十八和公式四十二见印刷页第十四页。定义三十三及公式三十一确定所计数的素数。",
+      "motivation": "将相邻素数之间的区间按给定尺度放大后，可以问其中哪些素数的右侧仍有同一区间内的素数。舍韦列夫考察这类素数在全体素数中的长期占比如何随尺度变化。",
+      "statement": "对每个实数 $v>1$，令 $\\pi_{R'_v}(x)$ 表示不超过 $x$ 的 $v$-超拉马努金素数个数。舍韦列夫猜想\n$$\\lim_{x\\to\\infty}\\frac{\\pi_{R'_v}(x)}{\\pi(x)}=1-e^{-(v-1)}.$$",
+      "title": "广义超拉马努金素数的密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235148-3691-ShevelevGeneralizedOverRamanujanPrimeDensity",
+  "review_scope": {
+    "boundary_cases": "The scale is strictly greater than one. Equality at either cutoff excludes a candidate. The neighboring-prime tests and the witness interval have open endpoints. The argument threshold of at least two ensures the denominator counts the prime two.",
+    "correspondence": {
+      "conclusion": "For each fixed scale and positive tolerance, there is a real threshold at least two beyond which the ratio differs from the predicted exponential expression by less than the tolerance at every real argument.",
+      "correspondence": "Natural floor preserves the set of prime indices at most a real argument on the tail. There the total prime count is positive, and the exponential coefficient is positive by the scale hypothesis. The normalized limit and the paper’s asymptotic equivalence express the same claim.",
+      "definitions": "Equation Thirty One supplies the numerator cutoff for ratios of primes. Definition Thirty Three requires an eligible prime to have a larger prime below the scaled upper endpoint of the gap containing its scaled-down value. Proposition Thirty Seven defines the counting function used in the conjecture.",
+      "hypotheses": "Fix an arbitrary real scale greater than one. For each natural prime the two cutoff tests and the strict neighboring-prime inequalities exactly determine eligibility. The interval witness must itself be prime and strictly within the stated endpoints.",
+      "reviewer": "site-review-hMfbh0UpmUDdno0uU0YOLPDrv7x2nzWQw3lTpJyR3xQ",
+      "scope": "The target covers Shevelev’s full original density conjecture. The separately numbered prediction at scale two is a specialization. The same-index separation conjecture and the auxiliary lower bound have their own conclusions.",
+      "source_statement": "Shevelev’s Conjecture Thirty Eight on printed page fourteen states the asymptotic equivalence of the over-Ramanujan counting function and the total prime count multiplied by the predicted density. The scale ranges over all real numbers greater than one in Section Ten."
+    },
+    "dependencies": "The correspondence uses the definitions of primality, natural floor, finite-set cardinality, inclusive prime counting, real absolute value and the real exponential from Mathlib. Infinitude of primes supplies the upper bracket. The target assumes the scale inequality only.",
+    "domains": "The scale, counting argument, tolerance and threshold are real numbers. All prime candidates, prime-ratio witnesses, neighboring primes and counting values are natural numbers. Counts are coerced to real numbers for division.",
+    "nonvacuity": "The allowed scale domain contains two, and every real tail has arguments in it. An admissible prime has its scaled-down value strictly above two and distinct from every prime, so it has a unique consecutive-prime bracket. The denominator stays positive on the entire tail.",
+    "preparer": "site-publication-ebf9c1525a38c89ade97f2c65afbd13e28791915",
+    "reviewer": "site-review-hMfbh0UpmUDdno0uU0YOLPDrv7x2nzWQw3lTpJyR3xQ",
+    "source_sha256": "c0f7c839ae7e5e789fc60340acd11fbd7905e7c52772300b39a15c98c04789ca",
+    "target_digest": "0a61698dec63bb93a44ab5f6e77900ebb8dffbf071a2dd68a7bcc9455a375ab6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Shevelev"
+    ],
+    "locator": "Section 10, Conjecture 38, equation 42, page 14",
+    "path": "README.md",
+    "prior_credit": "Vladimir Shevelev posed the conjecture in the cited journal article.",
+    "revision": "ebf9c1525a38c89ade97f2c65afbd13e28791915",
+    "sha256": "c0f7c839ae7e5e789fc60340acd11fbd7905e7c52772300b39a15c98c04789ca"
+  },
+  "source_digest": "c0f7c839ae7e5e789fc60340acd11fbd7905e7c52772300b39a15c98c04789ca",
+  "sources": {
+    "README.md": {
+      "sha256": "c0f7c839ae7e5e789fc60340acd11fbd7905e7c52772300b39a15c98c04789ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ v : ℝ, 1 < v →\n    let isOverRamanujan (p : ℕ) : Prop :=\n      p.Prime ∧\n      2 * v < (p : ℝ) ∧\n      (∀ r q : ℕ, r.Prime → q.Prime → v = (r : ℝ) / (q : ℝ) → (r : ℝ) < (p : ℝ)) ∧\n      ∃ a b : ℕ,\n        a.Prime ∧ b.Prime ∧\n        (a : ℝ) < (p : ℝ) / v ∧ (p : ℝ) / v < (b : ℝ) ∧\n        (∀ t : ℕ, a < t → t < b → ¬t.Prime) ∧\n        ∃ s : ℕ, s.Prime ∧ p < s ∧ (s : ℝ) < v * (b : ℝ)\n    let overCount (x : ℝ) : ℕ := by\n      classical\n      exact ((Finset.range (⌊x⌋₊ + 1)).filter isOverRamanujan).card\n    ∀ ε : ℝ, 0 < ε →\n      ∃ X : ℝ, 2 ≤ X ∧ ∀ x : ℝ, X ≤ x →\n        |(overCount x : ℝ) / (Nat.primeCounting ⌊x⌋₊ : ℝ) -\n          (1 - Real.exp (-(v - 1)))| < ε\n",
+    "state": "preparing",
+    "target_digest": "0a61698dec63bb93a44ab5f6e77900ebb8dffbf071a2dd68a7bcc9455a375ab6"
+  },
+  "target_id": "proposition"
+}
